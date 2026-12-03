@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fittrack/main.dart';
 
 void main() {
-  testWidgets('FitTrack application loads successfully',
+  testWidgets('FitTrack navigation loads successfully',
           (WidgetTester tester) async {
         await tester.pumpWidget(
           const ProviderScope(
@@ -12,11 +12,14 @@ void main() {
           ),
         );
 
+        // Check the dashboard
         expect(find.text('FitTrack'), findsOneWidget);
-        expect(find.text('Welcome to FitTrack'), findsOneWidget);
-        expect(
-          find.text('Your adaptive fitness companion'),
-          findsOneWidget,
-        );
+
+        // Check bottom navigation destinations
+        expect(find.text('Home'), findsOneWidget);
+        expect(find.text('Workouts'), findsWidgets);
+        expect(find.text('Planner'), findsOneWidget);
+        expect(find.text('Records'), findsOneWidget);
+        expect(find.text('More'), findsOneWidget);
       });
 }
